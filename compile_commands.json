@@ -1,0 +1,6 @@
+[
+{
+  "directory": "C:\\Users\\openc\\Documents\\GitHub\\number-recognition-ai",
+  "arguments": ["C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.41.34120\\bin\\HostX64\\x64\\cl.exe", "/c", "/nologo", "/MD", "/O2", "/Iinclude", "/EHsc", "/IC:\\Users\\openc\\AppData\\Local\\.xmake\\packages\\r\\raylib\\5.5\\ff3f87ca824444c78f4ea6c42aea7e19\\include", "/IC:\\Users\\openc\\AppData\\Local\\.xmake\\packages\\n\\nlohmann_json\\v3.12.0\\ab8414047c424750bdc9d7a0ff7afdde\\include", "/DNDEBUG", "/Fobuild\\.objs\\number-recognition-ai\\windows\\x64\\release\\src\\main.cpp.obj", "src\\main.cpp"],
+  "file": "src\\main.cpp"
+}]
