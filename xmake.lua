@@ -2,6 +2,7 @@ add_rules("mode.debug", "mode.release")
 
 add_requires("raylib")
 add_requires("nlohmann_json")
+add_requires("rapidcsv")
 
 target("number-recognition-ai")
     set_kind("binary")
@@ -10,6 +11,7 @@ target("number-recognition-ai")
 
     add_packages("raylib")
     add_packages("nlohmann_json")
+    add_packages("rapidcsv")
 
 --
 -- If you want to known more usage about xmake, please see https://xmake.io

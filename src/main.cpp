@@ -3,9 +3,8 @@
 #include <fstream>
 #include <vector>
 #include "raylib.h"
-#include "json.hpp"
+#include "rapidcsv.h"
 
-using json = nlohmann::json;
 using namespace std;
 
 float calculateNeuronResult(vector<float> weights, vector<float> values, float bias) {
@@ -18,25 +17,17 @@ float calculateNeuronResult(vector<float> weights, vector<float> values, float b
 }
 
 float predict(Image image) {
-    ifstream modelDataFile("training_data.json");
-    json modelData;
-    modelDataFile >> modelData;
 
     // Load model constraints
-    int nodesPerLayer = modelData["numNodes"];
-    int numLayers = modelData["numLayers"];
+    int nodesPerLayer = 0;
+    int numLayers = 0;
 
     vector<vector<float>> weights;
     vector<float> biases;
 
 
     // Load model data from file
-    for (int l = 0; l < numLayers; l++) {
-        for (int n = 0; n < nodesPerLayer; n++) {
-            weights.push_back(modelData["weights"].get<vector<float>>());
-            biases.push_back(modelData["bias"]);
-        }
-    }
+    
 
     // Load data from image
     Color* pixels = LoadImageColors(image);
@@ -54,6 +45,8 @@ float predict(Image image) {
         }
         layerData = newLayerData;
     }
+
+    return 0;
 }
 
 void train(int nodesPerLayer, int numLayers) {
@@ -70,6 +63,17 @@ int main(int argc, char** argv) {
     SetTextureFilter(tex, TEXTURE_FILTER_POINT);
 
     Vector2 mousePos = Vector2{round(GetMousePosition().x / 20), round(GetMousePosition().y / 20)};
+
+    // Load training data
+    rapidcsv::Document doc("train_data/imdata.csv");
+    vector<vector<float>> trainData;
+    vector<float> row(784);
+
+    for (size_t i = 0; i < doc.GetRowCount(); ++i) {
+        trainData.push_back(doc.GetRow<float>(i));
+    }
+
+    cout << trainData[0][0] << endl;
 
     while (!WindowShouldClose()) {
         mousePos = Vector2{round(GetMousePosition().x / 20), round(GetMousePosition().y / 20)};
